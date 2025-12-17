@@ -1,0 +1,47 @@
+<Window x:Class="AstraLinuxManager.InputDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить дистрибутив"
+        Height="250"
+        Width="350"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFF8F4FF">
+
+	<Grid Margin="15">
+		<StackPanel>
+			<TextBlock Text="Новый дистрибутив"
+                       FontSize="16" FontWeight="Bold"
+                       Foreground="#FFC71585"
+                       Margin="0,0,0,15"
+                       HorizontalAlignment="Center"/>
+
+			<Label Content="Название дистрибутива:"
+                   FontWeight="SemiBold"/>
+			<TextBox x:Name="TxtName" Height="25" Margin="0,0,0,10"/>
+
+			<Label Content="Версия:"
+                   FontWeight="SemiBold"/>
+			<TextBox x:Name="TxtVersion" Height="25" Margin="0,0,0,10"/>
+
+			<Label Content="Кодовое имя:"
+                   FontWeight="SemiBold"/>
+			<TextBox x:Name="TxtCodename" Height="25" Margin="0,0,0,20"/>
+
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+				<Button x:Name="BtnOk"
+                        Content="Добавить"
+                        Width="100"
+                        Height="35"
+                        Background="#FFDB7093"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        Click="OkButton_Click"/>
+				<Button Content="Отмена"
+                        Width="100"
+                        Height="35"
+                        Margin="10,0,0,0"
+                        Click="CancelButton_Click"/>
+			</StackPanel>
+		</StackPanel>
+	</Grid>
+</Window>

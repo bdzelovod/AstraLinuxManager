@@ -1,0 +1,174 @@
+﻿<Window x:Class="AstraLinuxManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Астра Linux Manager" 
+        Height="600" Width="900"
+        Background="{StaticResource PinkLight}"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        
+        <Border Background="{StaticResource PinkMedium}" Height="70">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock Text="Астра Linux Manager" 
+                               FontSize="20" FontWeight="Bold" Foreground="White"/>
+                </StackPanel>
+
+                
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" 
+                            VerticalAlignment="Center" Margin="0,0,20,0">
+                    <Border Background="#FFC71585" CornerRadius="5" Padding="10,5" Margin="5">
+                        <TextBlock x:Name="TxtTotalCount" Text="Всего: 0" Foreground="White"/>
+                    </Border>
+                    <Border Background="#FF6B8EFF" CornerRadius="5" Padding="10,5" Margin="5">
+                        <TextBlock x:Name="TxtPackageTotal" Text="Пакетов: 0" Foreground="White"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        
+        <Grid Margin="15,80,15,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            
+            <StackPanel Grid.Column="0">
+                
+                <Border Background="White" BorderBrush="{StaticResource PinkDark}" 
+                        BorderThickness="2" CornerRadius="5" Padding="10" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:Name="SearchBox" Height="30" 
+                                 TextChanged="SearchBox_TextChanged"/>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="10,0,0,0">
+                            <ComboBox x:Name="FilterCombo" Width="120" Height="30">
+                                <ComboBoxItem Content="Все" IsSelected="True"/>
+                                <ComboBoxItem Content="Стабильные"/>
+                                <ComboBoxItem Content="В разработке"/>
+                            </ComboBox>
+                            <Button Content="Очистить" Width="80" Height="30" Margin="5,0"
+                                    Click="ClearButton_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                
+                <Border Background="White" BorderBrush="{StaticResource PinkDark}" 
+                        BorderThickness="2" CornerRadius="5" Padding="10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Дистрибутивы Астра Linux" 
+                                   FontSize="16" FontWeight="Bold"
+                                   Foreground="{StaticResource PinkDark}"
+                                   Margin="0,0,0,10"/>
+
+                        <DataGrid x:Name="DistributionsGrid" Grid.Row="1"
+                                  AutoGenerateColumns="False"
+                                  SelectionChanged="DistributionsGrid_SelectionChanged"
+                                  RowBackground="#FFF0F5FF">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Название" 
+                                                    Binding="{Binding Name}" 
+                                                    Width="180"/>
+                                <DataGridTextColumn Header="Версия" 
+                                                    Binding="{Binding Version}" 
+                                                    Width="80"/>
+                                <DataGridTextColumn Header="Кодовое имя" 
+                                                    Binding="{Binding Codename}" 
+                                                    Width="100"/>
+                                <DataGridTextColumn Header="Статус" 
+                                                    Binding="{Binding Status}" 
+                                                    Width="100"/>
+                                <DataGridTextColumn Header="Пакетов" 
+                                                    Binding="{Binding PackageCount}" 
+                                                    Width="80"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            
+            <StackPanel Grid.Column="1" Margin="15,0,0,0">
+                
+                <Border Background="White" BorderBrush="{StaticResource PinkDark}" 
+                        BorderThickness="2" CornerRadius="5" Padding="10" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Управление" FontWeight="Bold"
+                                   Foreground="{StaticResource PinkDark}"
+                                   Margin="0,0,0,10"/>
+
+                        <Button x:Name="BtnAdd" Content="Добавить" 
+                                Height="35" Click="BtnAdd_Click"/>
+                        <Button x:Name="BtnEdit" Content="Сохранить изменения" 
+                                Height="35" Click="BtnEdit_Click"/>
+                        <Button x:Name="BtnDelete" Content="Удалить" 
+                                Height="35" Click="BtnDelete_Click"/>
+                        <Button x:Name="BtnGenerate" Content="Сгенерировать тестовые" 
+                                Height="35" Click="BtnGenerate_Click"
+                                Background="#FF6B8EFF"/>
+                    </StackPanel>
+                </Border>
+
+                
+                <Border Background="White" BorderBrush="{StaticResource PinkDark}" 
+                        BorderThickness="2" CornerRadius="5" Padding="10">
+                    <StackPanel>
+                        <TextBlock Text="Детальная информация" FontWeight="Bold"
+                                   Foreground="{StaticResource PinkDark}"
+                                   Margin="0,0,0,10"/>
+
+                        <TextBlock Text="ID:"/>
+                        <TextBox x:Name="TxtIdInfo" IsReadOnly="True" 
+                                 Background="#FFF0F5FF" Height="25" Margin="0,0,0,5"/>
+
+                        <TextBlock Text="Название:"/>
+                        <TextBox x:Name="TxtNameInfo" Height="25" Margin="0,0,0,5"/>
+
+                        <TextBlock Text="Версия:"/>
+                        <TextBox x:Name="TxtVersionInfo" Height="25" Margin="0,0,0,5"/>
+
+                        <TextBlock Text="Кодовое имя:"/>
+                        <TextBox x:Name="TxtCodenameInfo" Height="25" Margin="0,0,0,5"/>
+
+                        <TextBlock Text="Статус:"/>
+                        <ComboBox x:Name="CmbStatusInfo" Height="25" Margin="0,0,0,10">
+                            <ComboBoxItem Content="В разработке"/>
+                            <ComboBoxItem Content="Стабильный"/>
+                            <ComboBoxItem Content="Бета"/>
+                            <ComboBoxItem Content="Устаревший"/>
+                        </ComboBox>
+
+                        <TextBlock Text="Количество пакетов:"/>
+                        <TextBox x:Name="TxtPackageCountInfo" Height="25"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        
+        <Border Background="{StaticResource PinkDark}" Height="30" 
+                VerticalAlignment="Bottom">
+            <Grid>
+                <TextBlock x:Name="TxtStatus" Text="Готово" Foreground="White" 
+                           VerticalAlignment="Center" Margin="10,0"/>
+                <TextBlock x:Name="TxtDateTime" Text="" Foreground="White" 
+                           HorizontalAlignment="Right" Margin="0,0,10,0"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
